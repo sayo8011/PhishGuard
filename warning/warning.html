@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PhishGuard - Sitio peligroso</title>
+  <style>
+    :root {
+      --bg-a: #15224B; --bg-b: #7a1f2b; --text: #1A1A2E; --muted: #6B7280;
+      --card-bg: #fff; --ok: #1FB6A6; --ok-bg: #EAF7F6; --bad: #E5484D; --bad-bg: #FBEAEA;
+      --off-bg: #EAF7F6; --off-btn: #F2994A; --back-bg: #fff; --back-text: #15224B;
+           --continue-text: #6B7280; --continue-border: #D7DBE6; --box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+    :root[data-theme="dark"] {
+      --bg-a: #3a1020; --bg-b: #0D1430; --text: #F5F6FA; --muted: #9AA3C7;
+      --card-bg: transparent; --ok: #2BD9C9; --ok-bg: rgba(255,255,255,.04); --bad: #FF5B5F; --bad-bg: rgba(255,255,255,.04);
+      --off-bg: rgba(43,217,201,.08); --off-btn: #FFA552; --back-bg: #fff; --back-text: #7a1f2b;
+            --continue-text: #fff; --continue-border: rgba(255,255,255,.4); --box-shadow: none;
+    }
+    body { font-family: Arial, sans-serif; background: radial-gradient(circle at 50% 0%, var(--bg-a) 0%, var(--bg-b) 70%); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+       .box { max-width: 560px; width: 100%; background: var(--card-bg); border-radius: 20px; padding: 30px 34px; box-shadow: var(--box-shadow, none); box-sizing: border-box; }
+    .icon { display: flex; justify-content: center; margin-bottom: 8px; }
+    .icon img { height: 64px; width: auto; object-fit: contain; }
+    h1 { margin: 0 0 6px; font-size: 22px; text-align: center; }
+    .sub { text-align: center; color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+    .compare { display: flex; gap: 10px; margin-bottom: 18px; }
+    .compare > div { flex: 1; border-radius: 10px; padding: 10px 12px; }
+    .compare .ok { background: var(--ok-bg); box-shadow: 0 0 0 2px var(--ok) inset; }
+    .compare .bad { background: var(--bad-bg); box-shadow: 0 0 0 2px var(--bad) inset; }
+    .compare .label { font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .compare .domain { font-size: 14px; font-weight: bold; word-break: break-all; }
+    .url { background: rgba(0,0,0,.08); padding: 8px 12px; border-radius: 6px; word-break: break-all; font-size: 14px; }
+    #official { background: var(--off-bg); border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+    #official p { margin: 0 0 10px; }
+    #goOfficial { background: var(--off-btn); color: #fff; font-weight: bold; }
+    details { margin: 14px 0; font-size: 14px; }
+    summary { cursor: pointer; color: var(--muted); }
+    details ul { padding-left: 18px; margin: 10px 0 0; }
+    details .advice { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+    button { padding: 11px 18px; border: 0; border-radius: 8px; font-size: 14px; cursor: pointer; margin: 4px 8px 4px 0; }
+    #back { background: var(--back-bg); color: var(--back-text); font-weight: bold; }
+    #continue { background: transparent; color: var(--continue-text); border: 1px solid var(--continue-border); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="icon"><img src="../icons/logo-mark.png" alt=""></div>
+    <h1 id="headline">Esta página es peligrosa</h1>
+    <p class="sub" id="subheadline"></p>
+
+    <div class="compare" id="compare" hidden>
+      <div class="ok">
+        <div class="label">Dirección real</div>
+        <div class="domain" id="realDomain"></div>
+      </div>
+      <div class="bad">
+        <div class="label">Esta página</div>
+        <div class="domain" id="thisDomain"></div>
+      </div>
+    </div>
+
+    <p id="noCompare" class="url"></p>
+
+    <div id="official" hidden>
+      <p id="officialText"></p>
+      <button id="goOfficial"></button>
+    </div>
+
+    <details>
+      <summary>Ver detalles técnicos</summary>
+      <ul id="reasons"></ul>
+    </details>
+
+    <div>
+      <button id="back">Volver a un lugar seguro</button>
+      <button id="continue">Continuar de todos modos</button>
+    </div>
+  </div>
+  <script src="../shared/shared.js"></script>
+  <script src="warning.js"></script>
+</body>
+</html>

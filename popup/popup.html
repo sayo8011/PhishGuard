@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: #F6F7FB; --header-bg: #15224B; --header-text: #fff;
+      --card-bg: #fff; --text: #1A1A2E; --muted: #6B7280; --muted-2: #9199AA;
+      --ok: #1FB6A6; --warn: #F2994A; --bad: #E5484D;
+      --ok-bg: #EAF7F6; --warn-bg: #FFF4E8; --bad-bg: #FBEAEA;
+      --link: #1FB6A6; --border: #D7DBE6;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0D1430; --header-bg: #0D1430; --header-text: #F5F6FA;
+      --card-bg: #141B3D; --text: #F5F6FA; --muted: #9AA3C7; --muted-2: #6E78A3;
+      --ok: #2BD9C9; --warn: #FFA552; --bad: #FF5B5F;
+      --ok-bg: rgba(43,217,201,.12); --warn-bg: rgba(255,165,82,.12); --bad-bg: rgba(255,91,95,.12);
+      --link: #FFA552; --border: #2A335E;
+    }
+    body { width: 300px; font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--header-bg); color: var(--header-text); padding: 12px 16px; font-weight: bold; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+    header img { height: 26px; width: auto; object-fit: contain; }
+    .card { margin: 12px; padding: 14px; border-radius: 10px; background: var(--card-bg); border-left: 6px solid var(--muted); }
+    .card.ok { border-color: var(--ok); }
+    .card.warn { border-color: var(--warn); }
+    .card.bad { border-color: var(--bad); }
+    .top { display: flex; align-items: center; gap: 10px; }
+    #icon { font-size: 24px; font-weight: 900; }
+    #label { font-size: 19px; font-weight: 800; }
+    .card.ok #label { color: var(--ok); }
+    .card.warn #label { color: var(--warn); }
+    .card.bad #label { color: var(--bad); }
+    #host { color: var(--muted); font-size: 12px; margin-top: 8px; word-break: break-all; }
+    #score { font-size: 12px; color: var(--muted-2); margin-top: 2px; }
+    #action { font-size: 13px; font-weight: bold; margin-top: 10px; }
+    ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; }
+    li { margin-bottom: 8px; }
+    .advice { color: var(--muted-2); font-size: 12px; margin-top: 2px; }
+    #trust { margin: 0 12px 12px; padding: 8px 12px; border: 1px solid var(--header-bg); background: var(--card-bg); color: var(--text); border-radius: 6px; cursor: pointer; font-size: 13px; }
+    footer { text-align: center; font-size: 11px; color: var(--muted-2); padding: 0 0 12px; }
+    a { color: var(--link); }
+  </style>
+</head>
+<body>
+ <header><img src="../icons/logo-mark.png" alt="">PhishGuard</header>
+  <div class="card" id="card">
+    <div class="top"><span id="icon"></span><span id="label"></span></div>
+    <div id="host"></div>
+    <div id="score"></div>
+    <div id="action"></div>
+    <ul id="reasons"></ul>
+  </div>
+  <button id="trust" hidden></button>
+  <footer>Análisis local. No se envía tu navegación.<br><a href="#" id="opts">Opciones</a></footer>
+  <script src="../shared/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

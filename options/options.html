@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PhishGuard - Opciones</title>
+  <style>
+    :root {
+      --bg: #F6F7FB; --header-bg: #15224B; --header-text: #fff;
+      --card-bg: #fff; --text: #1A1A2E; --muted: #6B7280; --muted-2: #9199AA;
+      --accent: #15224B; --accent-btn-text: #fff; --border: #D7DBE6; --check: #1FB6A6;
+      --del-text: #b71c1c; --del-border: #b71c1c; --sep: #EEF0F5; --verified: #139487;
+      --bad: #E5484D; --warn: #F2994A;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0D1430; --header-bg: #0D1430; --header-text: #F5F6FA;
+      --card-bg: #141B3D; --text: #F5F6FA; --muted: #9AA3C7; --muted-2: #6E78A3;
+      --accent: #FFA552; --accent-btn-text: #1A1200; --border: #2A335E; --check: #FFA552;
+      --del-text: #FF8A8E; --del-border: #FF8A8E; --sep: #232B52; --verified: #2BD9C9;
+      --bad: #FF5B5F; --warn: #FFA552;
+    }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+    header { background: var(--header-bg); color: var(--header-text); padding: 16px 24px; font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 12px; }
+    header img { height: 28px; width: auto; object-fit: contain; }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    section { background: var(--card-bg); border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    .full { grid-column: 1 / -1; }
+    h2 { margin: 0 0 6px; font-size: 16px; }
+    p { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    .row { display: flex; gap: 8px; margin-bottom: 14px; }
+    input[type=text] { flex: 1; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: var(--card-bg); color: var(--text); }
+    button { padding: 8px 14px; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-btn-text); cursor: pointer; font-size: 13px; font-weight: bold; }
+    button.del { background: transparent; color: var(--del-text); border: 1px solid var(--del-border); padding: 4px 10px; font-weight: normal; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--sep); font-size: 14px; }
+    #empty { color: var(--muted-2); font-size: 13px; }
+    #msg { color: var(--del-text); font-size: 12px; min-height: 16px; margin: -8px 0 8px; }
+    hr { border: none; border-top: 1px solid var(--sep); margin: 16px 0; }
+    .theme-row button { background: transparent; color: var(--text); border: 1px solid var(--border); font-weight: normal; margin-right: 8px; }
+    .theme-row button.active { background: var(--accent); color: var(--accent-btn-text); border-color: var(--accent); font-weight: bold; }
+    label.toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+    label.toggle input { width: 18px; height: 18px; accent-color: var(--check); }
+    .svc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .svc { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--sep); border-radius: 8px; font-size: 14px; transition: border-color .15s, background .15s; }
+    .svc:has(input:checked) { border-color: var(--check); background: color-mix(in srgb, var(--check) 10%, transparent); }
+    .svc input[type=checkbox] { accent-color: var(--check); flex: none; width: 18px; height: 18px; }
+    .pill { background: var(--verified); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
+    .pending { color: var(--muted-2); font-size: 11px; margin-left: auto; }
+    .hist { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--sep); font-size: 13px; gap: 10px; }
+    .hist .badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; flex: none; }
+    .hist .badge.bad { background: var(--bad); }
+    .hist .badge.warn { background: var(--warn); }
+    .hist .main { flex: 1; min-width: 0; }
+    .hist .host { font-weight: 700; word-break: break-all; }
+    .hist .msg { color: var(--muted); }
+    .hist .time { color: var(--muted-2); font-size: 11px; flex: none; }
+  </style>
+</head>
+<body>
+<header><img src="../icons/logo-mark.png" alt="">PhishGuard - Opciones</header>
+  <main>
+    <section>
+      <h2>Apariencia</h2>
+      <p>Elige cómo se ve PhishGuard, incluido el ícono de la barra.</p>
+      <div class="theme-row">
+        <button id="themeLight">Claro</button>
+        <button id="themeDark">Oscuro</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sitios de confianza</h2>
+      <p>PhishGuard no te avisará en estos sitios. Agrega solo los que conozcas bien.</p>
+      <div class="row">
+        <input id="host" placeholder="ejemplo.com">
+        <button id="add">Agregar</button>
+      </div>
+      <div id="msg"></div>
+      <ul id="list"></ul>
+      <div id="empty">Aún no hay sitios de confianza.</div>
+    </section>
+
+    <section>
+      <h2>Protección ampliada</h2>
+      <p>Lista pública de phishing ya reportado (OpenPhish, cada 12 horas) y edad del dominio (RDAP, solo en páginas con clave). Ninguna envía tu navegación completa.</p>
+      <label class="toggle"><input type="checkbox" id="feedOn"> Activar lista de phishing conocido</label>
+      <div id="feedStatus" style="color:var(--muted);font-size:13px;margin:10px 0 0"></div>
+      <button id="feedNow" style="margin-top:8px">Actualizar ahora</button>
+      <hr>
+      <label class="toggle"><input type="checkbox" id="ageOn"> Avisar si el dominio es muy nuevo</label>
+    </section>
+
+    <section>
+      <h2>Historial de alertas</h2>
+      <p>Solo guarda sitios que generaron una alerta (no tu navegación normal). Máximo 30, se puede borrar.</p>
+         <div class="row">
+        <input id="histSearch" placeholder="Buscar por sitio o fecha...">
+        <button class="del" id="clearHist">Borrar historial</button>
+      </div>
+      <div id="histList"></div>
+      <div id="histEmpty" class="hist" style="border:none">Sin alertas registradas todavía.</div>
+      <button id="histMore" style="margin-top:10px" hidden>Ver más</button>
+    </section>
+
+    <section class="full">
+      <h2>Mis servicios</h2>
+      <p>Marca los que usas. Verás un ✓ en el ícono de PhishGuard cuando estés en su dirección oficial. Si no marcas ninguno, se muestra para todos los verificados.</p>
+      <div id="services"></div>
+    </section>
+  </main>
+  <script src="../shared/shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
