@@ -1,6 +1,6 @@
 # Política de privacidad de PhishGuard
 
-Última actualización: 20 de noviembre de 2026
+Última actualización: 28 de noviembre de 2026
 
 ## Resumen
 
@@ -22,11 +22,13 @@ Este análisis ocurre en tu equipo y los resultados no salen de él.
 |---|---|---|
 | Lista de sitios de confianza que tú agregas | Almacenamiento local de la extensión | Hasta que los quites o desinstales la extensión |
 | Servicios que marcaste en "Mis servicios" | Almacenamiento local de la extensión | Hasta que los quites o desinstales la extensión |
+| Tema elegido (claro/oscuro) | Almacenamiento local de la extensión | Hasta que lo cambies o desinstales la extensión |
+| Historial de alertas (solo sitios que generaron una alerta, no tu navegación normal) | Almacenamiento local de la extensión | Hasta 100 entradas; se puede borrar en cualquier momento desde Opciones |
 | Sitios que permitiste continuar desde la pantalla de advertencia | Almacenamiento de sesión | Hasta que cierres el navegador |
 | Lista pública de phishing conocido (solo si activas la opción) | Almacenamiento local de la extensión | Se reemplaza cada 12 horas y se borra al desactivar la opción |
 | Mapa de servidores RDAP (solo si activas "Avisar si el dominio es muy nuevo") | Almacenamiento local de la extensión | Se actualiza cada 30 días |
 
-PhishGuard **no guarda** tu historial de navegación, el contenido de las páginas ni el de tus correos.
+PhishGuard **no guarda** tu historial de navegación completo ni el contenido de las páginas o correos que visitas; solo registra, en el historial de alertas, el sitio y el motivo cuando algo generó una alerta.
 
 ## Qué datos se comparten
 
@@ -37,7 +39,7 @@ Ninguno de tu navegación, salvo lo siguiente, y solo si tú lo activas:
 
 ## Sello de sitio oficial
 
-Para marcar una dirección como oficial, PhishGuard compara el dominio que visitas contra una lista corta guardada dentro de la extensión (`SEAL_BRANDS`). Esta comparación es local y no envía nada a ningún servidor.
+Para marcar una dirección como oficial, PhishGuard compara el dominio que visitas contra una lista corta guardada dentro de la extensión (`SEAL_BRANDS`), verificada a mano por el autor. Esta comparación es local y no envía nada a ningún servidor.
 
 ## Contraseñas y datos personales
 
@@ -49,8 +51,8 @@ Si en el futuro se agrega una función que requiera conectarse a un servicio ext
 
 ## Eliminar tus datos
 
-Quita los sitios de confianza o los servicios marcados desde la página de opciones, desactiva la lista de phishing conocido o la edad de dominio (esto borra lo descargado), o desinstala la extensión: se borra todo lo almacenado.
+Quita los sitios de confianza o los servicios marcados, borra el historial de alertas, o desactiva la lista de phishing conocido o la edad de dominio (esto borra lo descargado), todo desde la página de opciones. Desinstalar la extensión borra todo lo almacenado.
 
 ## Contacto
 
-Said Andrés Marín Bustamante — _agrega aquí tu correo o el enlace a tu repositorio_
+sayo — _(https://github.com/sayo8011/PhishGuard)_
