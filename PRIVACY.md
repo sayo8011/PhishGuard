@@ -55,4 +55,4 @@ Quita los sitios de confianza o los servicios marcados, borra el historial de al
 
 ## Contacto
 
-sayo — _(https://github.com/sayo8011/PhishGuard)_
+sayo — https://github.com/sayo8011/PhishGuard

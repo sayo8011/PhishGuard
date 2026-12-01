@@ -2,16 +2,47 @@
 const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "ow.ly", "rebrand.ly"];
 
 // === ANÁLISIS DE UN LINK ===
+// === ANÁLISIS DE UN LINK ===
 function analyzeLink(a) {
   let target;
   try { target = new URL(a.href); } catch { return null; }
-  if (!["http:", "https:"].includes(target.protocol)) return null;
 
   const findings = [];
+  const shown = a.textContent.trim();
+
+  // 0. El texto visible usa caracteres que ocultan o invierten su contenido
+  if (/[\u202a-\u202e\u2066-\u2069]/.test(shown)) {
+    findings.push({
+      category: "enlace", weight: 60, strong: true,
+      message: "El texto del enlace usa caracteres que pueden ocultar su contenido real",
+      advice: "No hagas clic. El texto visible puede no coincidir con lo que realmente dice."
+    });
+  }
+
+  // 1. El enlace ejecuta código o incrusta una página en vez de llevar a una dirección
+  if (target.protocol === "javascript:") {
+    findings.push({
+      category: "enlace", weight: 70, strong: true,
+      message: "El enlace ejecuta código en vez de llevarte a una dirección",
+      advice: "No hagas clic. Esto puede ejecutar una acción oculta sin mostrarte a dónde vas."
+    });
+  } else if (target.protocol === "data:") {
+    findings.push({
+      category: "enlace", weight: 70, strong: true,
+      message: "El enlace no lleva a una dirección real, sino a una página incrustada",
+      advice: "Puede mostrar un formulario falso sin salir de este correo. No ingreses datos."
+    });
+  }
+
+  if (!["http:", "https:"].includes(target.protocol)) {
+    if (findings.length === 0) return null; // mailto:, tel:, etc. sin nada sospechoso
+    const score = findings.reduce((s, f) => s + f.weight, 0);
+    return { score, findings, reasons: findings.map((f) => f.message), level: getLevel(score, findings) };
+  }
+
   const realBase = getBaseDomain(target.hostname.toLowerCase());
 
-  // 1. El texto visible parece un dominio y no coincide con el destino real
-  const shown = a.textContent.trim();
+  // 2. El texto visible parece un dominio y no coincide con el destino real
   const m = shown.match(/^(?:https?:\/\/)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)/i);
   if (m) {
     const shownBase = getBaseDomain(m[1].toLowerCase());
@@ -24,7 +55,7 @@ function analyzeLink(a) {
     }
   }
 
-  // 2. Acortador de links
+  // 3. Acortador de links
   if (SHORTENERS.includes(realBase)) {
     findings.push({
       category: "enlace", weight: 25, strong: false,
@@ -33,7 +64,25 @@ function analyzeLink(a) {
     });
   }
 
-  // 3. Señales de URL (typosquatting, IP, punycode, etc.)
+  // 4. El enlace esconde otra dirección distinta dentro de sus propios parámetros
+  try {
+    for (const val of target.searchParams.values()) {
+      const decoded = decodeURIComponent(val);
+      if (/^https?:\/\//i.test(decoded)) {
+        const hiddenHost = getBaseDomain(new URL(decoded).hostname.toLowerCase());
+        if (hiddenHost !== realBase && !LEGIT_DOMAINS.includes(realBase)) {
+          findings.push({
+            category: "enlace", weight: 30, strong: false,
+            message: `El enlace esconde otra dirección dentro (${hiddenHost})`,
+            advice: "El destino final puede ser distinto al que ves. Verifica antes de continuar."
+          });
+          break;
+        }
+      }
+    }
+  } catch {}
+
+  // 5. Señales de URL (typosquatting, IP, punycode, etc.)
   findings.push(...analyzeUrl(a.href).findings);
 
   const score = findings.reduce((s, f) => s + f.weight, 0);
